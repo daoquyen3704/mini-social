@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tạo bài viết - MiniGram</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pages.css">
+  <style>
+    .create-container {
+      max-width: 800px;
+      padding: 24px;
+    }
+    
+    .create-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 24px;
+    }
+    
+    .create-header h1 {
+      font-size: 20px;
+      font-weight: 600;
+    }
+    
+    .share-btn {
+      padding: 8px 20px;
+      background: var(--primary);
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 8px;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    
+    .share-btn.active {
+      opacity: 1;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    
+    .create-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    
+    /* Upload Area */
+    .upload-area {
+      aspect-ratio: 1;
+      border: 2px dashed var(--border-color);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: var(--bg-tertiary);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .upload-area:hover {
+      border-color: var(--primary);
+      background: rgba(0, 149, 246, 0.05);
+    }
+    
+    .upload-area.has-image {
+      border: none;
+    }
+    
+    .upload-area i {
+      font-size: 64px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+    
+    .upload-area p {
+      font-size: 18px;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    
+    .upload-area span {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    
+    .upload-area img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .upload-area .remove-image {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    
+    #fileInput {
+      display: none;
+    }
+    
+    /* Post Details */
+    .post-details {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    
+    .author-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .author-row img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    
+    .author-row span {
+      font-weight: 600;
+      font-size: 14px;
+    }
+    
+    .caption-input {
+      flex: 1;
+      min-height: 200px;
+      background: none;
+      border: none;
+      resize: none;
+      font-size: 16px;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+    
+    .caption-input:focus {
+      outline: none;
+    }
+    
+    .caption-input::placeholder {
+      color: var(--text-secondary);
+    }
+    
+    .char-count {
+      text-align: right;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    
+    /* Options */
+    .post-options {
+      border-top: 1px solid var(--border-color);
+      padding-top: 16px;
+    }
+    
+    .option-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-color);
+      cursor: pointer;
+    }
+    
+    .option-item:last-child {
+      border-bottom: none;
+    }
+    
+    .option-label {
+      font-size: 16px;
+    }
+    
+    .option-item i {
+      font-size: 20px;
+      color: var(--text-secondary);
+    }
+    
+    .emoji-row {
+      display: flex;
+      gap: 8px;
+      padding-top: 8px;
+    }
+    
+    .emoji-row button {
+      font-size: 20px;
+      padding: 4px;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .create-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .upload-area {
+        max-height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Left Sidebar -->
+  <nav class="sidebar">
+    <div class="logo"><span>MiniGram</span></div>
+    <div class="nav-menu">
+      <a href="index.html" class="nav-item"><i class="far fa-home"></i><span>Trang chủ</span></a>
+      <a href="search.html" class="nav-item"><i class="fas fa-search"></i><span>Tìm kiếm</span></a>
+      <a href="explore.html" class="nav-item"><i class="far fa-compass"></i><span>Khám phá</span></a>
+      <a href="messages.html" class="nav-item"><i class="far fa-paper-plane"></i><span>Tin nhắn</span></a>
+      <a href="notifications.html" class="nav-item"><i class="far fa-heart"></i><span>Thông báo</span></a>
+      <a href="create.html" class="nav-item active"><i class="fas fa-plus-square"></i><span>Tạo</span></a>
+      <a href="profile.html" class="nav-item nav-profile"><img src="https://i.pravatar.cc/150?img=33" alt=""><span>Trang cá nhân</span></a>
+    </div>
+    <div class="more-menu"><a href="#" class="nav-item"><i class="fas fa-bars"></i><span>Xem thêm</span></a></div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="create-container">
+      <div class="create-header">
+        <h1>Tạo bài viết mới</h1>
+        <button class="share-btn" id="shareBtn" onclick="sharePost()">Chia sẻ</button>
+      </div>
+      
+      <div class="create-content">
+        <!-- Upload Area -->
+        <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+          <i class="far fa-images"></i>
+          <p>Kéo ảnh và video vào đây</p>
+          <span>hoặc click để chọn từ thiết bị</span>
+          <input type="file" id="fileInput" accept="image/*,video/*" onchange="handleFileSelect(event)">
+        </div>
+        
+        <!-- Post Details -->
+        <div class="post-details">
+          <div class="author-row">
+            <img src="https://i.pravatar.cc/150?img=33" alt="">
+            <span>_ddq04</span>
+          </div>
+          
+          <textarea 
+            class="caption-input" 
+            id="captionInput"
+            placeholder="Viết chú thích..." 
+            maxlength="2200"
+            oninput="updateCharCount(); checkShareBtn();"
+          ></textarea>
+          
+          <div class="char-count"><span id="charCount">0</span>/2,200</div>
+          
+          <div class="emoji-row">
+            <button onclick="addEmoji('😊')">😊</button>
+            <button onclick="addEmoji('❤️')">❤️</button>
+            <button onclick="addEmoji('🔥')">🔥</button>
+            <button onclick="addEmoji('👍')">👍</button>
+            <button onclick="addEmoji('😂')">😂</button>
+            <button onclick="addEmoji('🎉')">🎉</button>
+            <button onclick="addEmoji('✨')">✨</button>
+            <button onclick="addEmoji('💯')">💯</button>
+          </div>
+          
+          <div class="post-options">
+            <div class="option-item">
+              <span class="option-label">Thêm vị trí</span>
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="option-item">
+              <span class="option-label">Gắn thẻ người dùng</span>
+              <i class="fas fa-user-tag"></i>
+            </div>
+            <div class="option-item">
+              <span class="option-label">Cài đặt nâng cao</span>
+              <i class="fas fa-chevron-right"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    let hasImage = false;
+    
+    function handleFileSelect(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const uploadArea = document.getElementById('uploadArea');
+          uploadArea.innerHTML = `
+            <img src="${e.target.result}" alt="Preview">
+            <button class="remove-image" onclick="removeImage(event)"><i class="fas fa-times"></i></button>
+          `;
+          uploadArea.classList.add('has-image');
+          hasImage = true;
+          checkShareBtn();
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+    
+    function removeImage(event) {
+      event.stopPropagation();
+      const uploadArea = document.getElementById('uploadArea');
+      uploadArea.innerHTML = `
+        <i class="far fa-images"></i>
+        <p>Kéo ảnh và video vào đây</p>
+        <span>hoặc click để chọn từ thiết bị</span>
+        <input type="file" id="fileInput" accept="image/*,video/*" onchange="handleFileSelect(event)">
+      `;
+      uploadArea.classList.remove('has-image');
+      hasImage = false;
+      checkShareBtn();
+    }
+    
+    function updateCharCount() {
+      const caption = document.getElementById('captionInput').value;
+      document.getElementById('charCount').textContent = caption.length;
+    }
+    
+    function checkShareBtn() {
+      const shareBtn = document.getElementById('shareBtn');
+      const caption = document.getElementById('captionInput').value.trim();
+      
+      if (hasImage || caption) {
+        shareBtn.classList.add('active');
+      } else {
+        shareBtn.classList.remove('active');
+      }
+    }
+    
+    function addEmoji(emoji) {
+      const input = document.getElementById('captionInput');
+      input.value += emoji;
+      updateCharCount();
+      checkShareBtn();
+      input.focus();
+    }
+    
+    function sharePost() {
+      const caption = document.getElementById('captionInput').value.trim();
+      
+      if (!hasImage && !caption) {
+        alert('Vui lòng thêm ảnh hoặc nội dung');
+        return;
+      }
+      
+      // Simulate posting
+      alert('Đang đăng bài viết...');
+      
+      setTimeout(() => {
+        alert('Bài viết đã được đăng thành công! 🎉');
+        window.location.href = 'index.html';
+      }, 1000);
+    }
+    
+    // Drag and drop support
+    const uploadArea = document.getElementById('uploadArea');
+    
+    uploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadArea.style.borderColor = 'var(--primary)';
+    });
+    
+    uploadArea.addEventListener('dragleave', () => {
+      uploadArea.style.borderColor = '';
+    });
+    
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.style.borderColor = '';
+      
+      const file = e.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) {
+        const input = document.getElementById('fileInput');
+        const dataTransfer = new DataTransfer();
+        dataTransfer.items.add(file);
+        input.files = dataTransfer.files;
+        handleFileSelect({ target: input });
+      }
+    });
+  </script>
+</body>
+</html>

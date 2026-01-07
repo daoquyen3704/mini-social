@@ -1,0 +1,400 @@
+/* ==========================================
+   Profile Page Styles
+   ========================================== */
+
+.profile-container {
+  max-width: 935px;
+  padding: 30px 20px;
+}
+
+/* Profile Header */
+.profile-header {
+  display: flex;
+  gap: 100px;
+  margin-bottom: 44px;
+  padding-bottom: 0;
+}
+
+/* Avatar Section */
+.profile-avatar-section {
+  flex-shrink: 0;
+}
+
+.profile-avatar-wrapper {
+  position: relative;
+  width: 150px;
+  height: 150px;
+}
+
+.profile-avatar {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.note-bubble {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: var(--bg-tertiary);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.note-icon {
+  font-size: 10px;
+}
+
+/* Profile Info */
+.profile-info {
+  flex: 1;
+}
+
+.profile-username-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.profile-username {
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.settings-btn {
+  font-size: 24px;
+  color: var(--text-primary);
+  padding: 4px;
+}
+
+/* Stats */
+.profile-stats {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+.profile-stats strong {
+  font-weight: 600;
+}
+
+/* Bio */
+.profile-bio {
+  margin-bottom: 20px;
+}
+
+.profile-name {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.bio-text {
+  font-size: 14px;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.bio-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.bio-link {
+  font-size: 14px;
+  color: var(--text-link);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bio-link i {
+  font-size: 12px;
+}
+
+.bio-link.threads {
+  color: var(--text-secondary);
+}
+
+/* Profile Actions */
+.profile-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.profile-btn {
+  padding: 8px 16px;
+  background: var(--bg-tertiary);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: background 0.2s;
+}
+
+.profile-btn:hover {
+  background: var(--border-color);
+}
+
+/* Highlights */
+.highlights {
+  display: flex;
+  gap: 24px;
+  padding: 10px 0 44px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.highlights::-webkit-scrollbar {
+  display: none;
+}
+
+.highlight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.highlight-circle {
+  width: 77px;
+  height: 77px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.highlight-circle:hover {
+  opacity: 0.7;
+}
+
+.highlight-circle i {
+  font-size: 32px;
+  color: var(--text-secondary);
+}
+
+.highlight-circle img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.highlight-name {
+  font-size: 12px;
+  font-weight: 600;
+  max-width: 77px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Profile Tabs */
+.profile-tabs {
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid var(--border-color);
+}
+
+.profile-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 24px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+  border-top: 1px solid transparent;
+  margin-top: -1px;
+  transition: color 0.2s;
+}
+
+.profile-tab:hover {
+  color: var(--text-primary);
+}
+
+.profile-tab.active {
+  color: var(--text-primary);
+  border-top-color: var(--text-primary);
+}
+
+.profile-tab i {
+  font-size: 12px;
+}
+
+.profile-tab span {
+  font-size: 12px;
+}
+
+/* Posts Grid */
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding-top: 4px;
+}
+
+.post-thumb {
+  aspect-ratio: 1;
+  position: relative;
+  cursor: pointer;
+}
+
+.post-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.post-thumb:hover .post-overlay {
+  opacity: 1;
+}
+
+.post-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.post-overlay span {
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Empty State */
+.empty-posts {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.camera-icon {
+  width: 62px;
+  height: 62px;
+  border: 2px solid var(--text-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.camera-icon i {
+  font-size: 28px;
+}
+
+.empty-posts h3 {
+  font-size: 30px;
+  font-weight: 300;
+  margin-bottom: 8px;
+}
+
+.empty-posts p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  max-width: 350px;
+}
+
+.share-first {
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Messages Button with avatars */
+.messages-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.messages-avatars {
+  display: flex;
+  margin-left: 8px;
+}
+
+.messages-avatars img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-secondary);
+  margin-left: -8px;
+  object-fit: cover;
+}
+
+.messages-avatars img:first-child {
+  margin-left: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .profile-header {
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .profile-avatar-wrapper {
+    width: 77px;
+    height: 77px;
+  }
+  
+  .profile-avatar {
+    width: 77px;
+    height: 77px;
+  }
+  
+  .profile-username-row {
+    justify-content: center;
+  }
+  
+  .profile-stats {
+    justify-content: center;
+  }
+  
+  .bio-links {
+    justify-content: center;
+  }
+  
+  .profile-actions {
+    justify-content: center;
+  }
+  
+  .profile-tab span {
+    display: none;
+  }
+}

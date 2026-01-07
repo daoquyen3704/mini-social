@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiniGram</title>
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Left Sidebar -->
+  <nav class="sidebar">
+    <div class="logo">
+      <span>MiniGram</span>
+    </div>
+    
+    <div class="nav-menu">
+      <a href="index.html" class="nav-item active">
+        <i class="fas fa-home"></i>
+        <span>Trang chủ</span>
+      </a>
+      <a href="search.html" class="nav-item">
+        <i class="fas fa-search"></i>
+        <span>Tìm kiếm</span>
+      </a>
+      <a href="explore.html" class="nav-item">
+        <i class="far fa-compass"></i>
+        <span>Khám phá</span>
+      </a>
+
+      <a href="messages.html" class="nav-item">
+        <i class="far fa-paper-plane"></i>
+        <span>Tin nhắn</span>
+        <span class="badge">3</span>
+      </a>
+      <a href="notifications.html" class="nav-item">
+        <i class="far fa-heart"></i>
+        <span>Thông báo</span>
+      </a>
+      <a href="create.html" class="nav-item">
+        <i class="far fa-plus-square"></i>
+        <span>Tạo</span>
+      </a>
+      <a href="profile.html" class="nav-item nav-profile">
+        <img src="https://i.pravatar.cc/150?img=33" alt="Avatar">
+        <span>Trang cá nhân</span>
+      </a>
+    </div>
+
+    
+    <div class="more-menu">
+      <a href="#" class="nav-item">
+        <i class="fas fa-bars"></i>
+        <span>Xem thêm</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="feed-container">
+      <!-- Stories -->
+      <div class="stories">
+        <div class="story" onclick="viewStory(this)">
+          <div class="story-ring">
+            <img src="https://i.pravatar.cc/150?img=12" alt="">
+          </div>
+          <span class="story-name">theodore_...</span>
+        </div>
+        <div class="story" onclick="viewStory(this)">
+          <div class="story-ring">
+            <img src="https://i.pravatar.cc/150?img=5" alt="">
+          </div>
+          <span class="story-name">_thithuy21</span>
+        </div>
+        <div class="story" onclick="viewStory(this)">
+          <div class="story-ring">
+            <img src="https://i.pravatar.cc/150?img=8" alt="">
+          </div>
+          <span class="story-name">cbum</span>
+        </div>
+        <div class="story seen" onclick="viewStory(this)">
+          <div class="story-ring">
+            <img src="https://i.pravatar.cc/150?img=11" alt="">
+          </div>
+          <span class="story-name">realmadrid</span>
+        </div>
+        <div class="story" onclick="viewStory(this)">
+          <div class="story-ring">
+            <img src="https://i.pravatar.cc/150?img=15" alt="">
+          </div>
+          <span class="story-name">joao_neve...</span>
+        </div>
+        <div class="story" onclick="viewStory(this)">
+          <div class="story-ring">
+            <img src="https://i.pravatar.cc/150?img=22" alt="">
+          </div>
+          <span class="story-name">centralcee</span>
+        </div>
+        <button class="story-nav">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Posts -->
+      <article class="post">
+        <div class="post-header">
+          <img src="https://i.pravatar.cc/150?img=11" alt="" class="post-avatar">
+          <div class="post-user">
+            <span class="post-username">
+              realmadrid
+              <i class="fas fa-check-circle verified"></i>
+            </span>
+            <span class="post-time">• 13h</span>
+          </div>
+          <button class="post-more">
+            <i class="fas fa-ellipsis-h"></i>
+          </button>
+        </div>
+        
+        <div style="position: relative;">
+          <img src="https://picsum.photos/seed/ig1/600/600" alt="" class="post-image" ondblclick="doubleTapLike(this)">
+          <i class="fas fa-heart heart-overlay"></i>
+        </div>
+        
+        <div class="post-actions">
+          <div class="post-actions-left">
+            <button class="action-btn" onclick="toggleLike(this)">
+              <i class="far fa-heart"></i>
+            </button>
+            <button class="action-btn">
+              <i class="far fa-comment"></i>
+            </button>
+            <button class="action-btn">
+              <i class="far fa-paper-plane"></i>
+            </button>
+          </div>
+          <button class="action-btn" onclick="toggleSave(this)">
+            <i class="far fa-bookmark"></i>
+          </button>
+        </div>
+        
+        <div class="post-likes">365.4K lượt thích</div>
+        
+        <div class="post-caption">
+          <strong>realmadrid</strong> 
+          🔵🎵 SELFIE!
+          <span class="hashtag">#HalaMadrid</span>
+        </div>
+        
+        <div class="view-comments">Xem 820 bình luận</div>
+        
+        <div class="post-timestamp">13 giờ trước</div>
+        
+        <div class="add-comment">
+          <span class="emoji">😊</span>
+          <input type="text" placeholder="Thêm bình luận..." oninput="togglePostBtn(this)">
+          <button class="post-btn">Đăng</button>
+        </div>
+      </article>
+
+      <!-- Post 2 -->
+      <article class="post">
+        <div class="post-header">
+          <img src="https://i.pravatar.cc/150?img=45" alt="" class="post-avatar">
+          <div class="post-user">
+            <span class="post-username">phuong.thao</span>
+            <span class="post-time">• 5h</span>
+          </div>
+          <button class="post-more">
+            <i class="fas fa-ellipsis-h"></i>
+          </button>
+        </div>
+        
+        <div style="position: relative;">
+          <img src="https://picsum.photos/seed/ig2/600/600" alt="" class="post-image" ondblclick="doubleTapLike(this)">
+          <i class="fas fa-heart heart-overlay"></i>
+        </div>
+        
+        <div class="post-actions">
+          <div class="post-actions-left">
+            <button class="action-btn" onclick="toggleLike(this)">
+              <i class="far fa-heart"></i>
+            </button>
+            <button class="action-btn">
+              <i class="far fa-comment"></i>
+            </button>
+            <button class="action-btn">
+              <i class="far fa-paper-plane"></i>
+            </button>
+          </div>
+          <button class="action-btn" onclick="toggleSave(this)">
+            <i class="far fa-bookmark"></i>
+          </button>
+        </div>
+        
+        <div class="post-likes">1,234 lượt thích</div>
+        
+        <div class="post-caption">
+          <strong>phuong.thao</strong> 
+          Weekend vibes 🌸☕
+          <span class="hashtag">#weekendmood</span>
+        </div>
+        
+        <div class="view-comments">Xem 42 bình luận</div>
+        
+        <div class="post-timestamp">5 giờ trước</div>
+        
+        <div class="add-comment">
+          <span class="emoji">😊</span>
+          <input type="text" placeholder="Thêm bình luận..." oninput="togglePostBtn(this)">
+          <button class="post-btn">Đăng</button>
+        </div>
+      </article>
+
+      <!-- Post 3 -->
+      <article class="post">
+        <div class="post-header">
+          <img src="https://i.pravatar.cc/150?img=25" alt="" class="post-avatar">
+          <div class="post-user">
+            <span class="post-username">foodie.saigon</span>
+            <span class="post-time">• 1d</span>
+          </div>
+          <button class="post-more">
+            <i class="fas fa-ellipsis-h"></i>
+          </button>
+        </div>
+        
+        <div style="position: relative;">
+          <img src="https://picsum.photos/seed/food2/600/600" alt="" class="post-image" ondblclick="doubleTapLike(this)">
+          <i class="fas fa-heart heart-overlay"></i>
+        </div>
+        
+        <div class="post-actions">
+          <div class="post-actions-left">
+            <button class="action-btn liked" onclick="toggleLike(this)">
+              <i class="fas fa-heart"></i>
+            </button>
+            <button class="action-btn">
+              <i class="far fa-comment"></i>
+            </button>
+            <button class="action-btn">
+              <i class="far fa-paper-plane"></i>
+            </button>
+          </div>
+          <button class="action-btn" onclick="toggleSave(this)">
+            <i class="far fa-bookmark"></i>
+          </button>
+        </div>
+        
+        <div class="post-likes">567 lượt thích</div>
+        
+        <div class="post-caption">
+          <strong>foodie.saigon</strong> 
+          Phở Sài Gòn sáng nay 🍜
+          <span class="hashtag">#pho</span>
+          <span class="hashtag">#saigonfood</span>
+        </div>
+        
+        <div class="view-comments">Xem 89 bình luận</div>
+        
+        <div class="post-timestamp">1 ngày trước</div>
+        
+        <div class="add-comment">
+          <span class="emoji">😊</span>
+          <input type="text" placeholder="Thêm bình luận..." oninput="togglePostBtn(this)">
+          <button class="post-btn">Đăng</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Right Sidebar -->
+    <aside class="right-sidebar">
+      <div class="sidebar-profile">
+        <img src="https://i.pravatar.cc/150?img=33" alt="">
+        <div class="sidebar-profile-info">
+          <span class="username">_ddq04</span>
+          <span class="name">Đào Duy Quyền</span>
+        </div>
+        <button class="switch-btn">Chuyển</button>
+      </div>
+
+      <div class="suggestions-header">
+        <h4>Gợi ý cho bạn</h4>
+        <a href="#">Xem tất cả</a>
+      </div>
+
+      <div class="suggestion">
+        <img src="https://i.pravatar.cc/150?img=28" alt="">
+        <div class="suggestion-info">
+          <span class="username">Phùng T Minh Nguyệt</span>
+          <span class="reason">Được theo dõi bởi _abcxyzght1</span>
+        </div>
+        <button class="follow-btn">Theo dõi</button>
+      </div>
+
+      <div class="suggestion">
+        <img src="https://i.pravatar.cc/150?img=35" alt="">
+        <div class="suggestion-info">
+          <span class="username">Nguyen Van Ngoc</span>
+          <span class="reason">Gợi ý cho bạn</span>
+        </div>
+        <button class="follow-btn">Theo dõi</button>
+      </div>
+
+      <div class="suggestion">
+        <img src="https://i.pravatar.cc/150?img=41" alt="">
+        <div class="suggestion-info">
+          <span class="username">Vũ Duy Anh</span>
+          <span class="reason">Gợi ý cho bạn</span>
+        </div>
+        <button class="follow-btn">Theo dõi</button>
+      </div>
+
+      <div class="suggestion">
+        <img src="https://i.pravatar.cc/150?img=48" alt="">
+        <div class="suggestion-info">
+          <span class="username">Huong Lyy</span>
+          <span class="reason">Gợi ý cho bạn</span>
+        </div>
+        <button class="follow-btn">Theo dõi</button>
+      </div>
+
+      <div class="suggestion">
+        <img src="https://i.pravatar.cc/150?img=55" alt="">
+        <div class="suggestion-info">
+          <span class="username">Minh Ánh</span>
+          <span class="reason">Được theo dõi bởi neuyn_12</span>
+        </div>
+        <button class="follow-btn">Theo dõi</button>
+      </div>
+
+      <footer class="sidebar-footer">
+        <a href="#">Giới thiệu</a> · 
+        <a href="#">Trợ giúp</a> · 
+        <a href="#">Báo chí</a> · 
+        <a href="#">API</a> · 
+        <a href="#">Việc làm</a> · 
+        <a href="#">Quyền riêng tư</a> · 
+        <a href="#">Điều khoản</a> · 
+        <a href="#">Vị trí</a> · 
+        <a href="#">Ngôn ngữ</a> · 
+        <a href="#">Meta đã xác minh</a>
+        <p class="copyright">© 2026 MiniGram</p>
+      </footer>
+    </aside>
+  </main>
+
+  <!-- Messages Button -->
+  <button class="messages-btn">
+    <i class="far fa-paper-plane"></i>
+    Tin nhắn
+  </button>
+
+  <!-- Story Viewer -->
+  <div class="story-overlay" id="storyOverlay">
+    <div class="story-viewer">
+      <div class="story-progress">
+        <div class="story-progress-bar"></div>
+      </div>
+      <button class="story-viewer-close" onclick="closeStory()">
+        <i class="fas fa-times"></i>
+      </button>
+      <img id="storyImage" src="" alt="">
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

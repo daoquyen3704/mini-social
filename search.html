@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tìm kiếm - MiniGram</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <!-- Left Sidebar -->
+  <nav class="sidebar">
+    <div class="logo"><span>MiniGram</span></div>
+    <div class="nav-menu">
+      <a href="index.html" class="nav-item"><i class="far fa-home"></i><span>Trang chủ</span></a>
+      <a href="search.html" class="nav-item active"><i class="fas fa-search"></i><span>Tìm kiếm</span></a>
+      <a href="explore.html" class="nav-item"><i class="far fa-compass"></i><span>Khám phá</span></a>
+
+      <a href="messages.html" class="nav-item"><i class="far fa-paper-plane"></i><span>Tin nhắn</span></a>
+      <a href="notifications.html" class="nav-item"><i class="far fa-heart"></i><span>Thông báo</span></a>
+      <a href="create.html" class="nav-item"><i class="far fa-plus-square"></i><span>Tạo</span></a>
+      <a href="profile.html" class="nav-item nav-profile"><img src="https://i.pravatar.cc/150?img=33" alt=""><span>Trang cá nhân</span></a>
+    </div>
+    <div class="more-menu"><a href="#" class="nav-item"><i class="fas fa-bars"></i><span>Xem thêm</span></a></div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="page-container">
+      <h1 class="page-title">Tìm kiếm</h1>
+      
+      <!-- Search Box -->
+      <div class="search-input-wrapper">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Tìm kiếm" oninput="handleSearch(this.value)">
+        <button class="clear-btn" onclick="clearSearch()"><i class="fas fa-times-circle"></i></button>
+      </div>
+
+      <!-- Recent Searches -->
+      <div class="recent-section" id="recentSection">
+        <div class="section-header">
+          <h3>Gần đây</h3>
+          <button class="clear-all">Xóa tất cả</button>
+        </div>
+        
+        <div class="search-result-item">
+          <img src="https://i.pravatar.cc/150?img=12" alt="" class="result-avatar">
+          <div class="result-info">
+            <span class="result-username">nguyen.hung</span>
+            <span class="result-name">Nguyễn Văn Hùng</span>
+          </div>
+          <button class="remove-btn"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="search-result-item">
+          <img src="https://i.pravatar.cc/150?img=45" alt="" class="result-avatar">
+          <div class="result-info">
+            <span class="result-username">phuong.thao</span>
+            <span class="result-name">Phương Thảo</span>
+          </div>
+          <button class="remove-btn"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="search-result-item">
+          <img src="https://i.pravatar.cc/150?img=25" alt="" class="result-avatar">
+          <div class="result-info">
+            <span class="result-username">foodie.saigon</span>
+            <span class="result-name">Foodie Saigon</span>
+          </div>
+          <button class="remove-btn"><i class="fas fa-times"></i></button>
+        </div>
+
+        <div class="search-result-item hashtag">
+          <div class="hashtag-icon"><i class="fas fa-hashtag"></i></div>
+          <div class="result-info">
+            <span class="result-username">#dulich</span>
+            <span class="result-name">1.2M bài viết</span>
+          </div>
+          <button class="remove-btn"><i class="fas fa-times"></i></button>
+        </div>
+      </div>
+
+      <!-- Search Results (hidden by default) -->
+      <div class="search-results" id="searchResults" style="display: none;">
+        <div class="results-category">
+          <h4>Tài khoản</h4>
+          <div class="search-result-item">
+            <img src="https://i.pravatar.cc/150?img=5" alt="" class="result-avatar">
+            <div class="result-info">
+              <span class="result-username">duc.anh99</span>
+              <span class="result-name">Đức Anh • 1.2K người theo dõi</span>
+            </div>
+          </div>
+          <div class="search-result-item">
+            <img src="https://i.pravatar.cc/150?img=8" alt="" class="result-avatar">
+            <div class="result-info">
+              <span class="result-username">thuy.linh</span>
+              <span class="result-name">Thùy Linh • 856 người theo dõi</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="results-category">
+          <h4>Hashtag</h4>
+          <div class="search-result-item hashtag">
+            <div class="hashtag-icon"><i class="fas fa-hashtag"></i></div>
+            <div class="result-info">
+              <span class="result-username">#travel</span>
+              <span class="result-name">5.6M bài viết</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    function handleSearch(value) {
+      const recentSection = document.getElementById('recentSection');
+      const searchResults = document.getElementById('searchResults');
+      
+      if (value.trim()) {
+        recentSection.style.display = 'none';
+        searchResults.style.display = 'block';
+      } else {
+        recentSection.style.display = 'block';
+        searchResults.style.display = 'none';
+      }
+    }
+    
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      handleSearch('');
+    }
+  </script>
+</body>
+</html>

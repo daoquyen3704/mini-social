@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>_ddq04 - MiniGram</title>
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+  <!-- Left Sidebar -->
+  <nav class="sidebar">
+    <div class="logo">
+      <span>MiniGram</span>
+    </div>
+    
+    <div class="nav-menu">
+      <a href="index.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Trang chủ</span>
+      </a>
+      <a href="search.html" class="nav-item">
+        <i class="fas fa-search"></i>
+        <span>Tìm kiếm</span>
+      </a>
+      <a href="explore.html" class="nav-item">
+        <i class="far fa-compass"></i>
+        <span>Khám phá</span>
+      </a>
+
+      <a href="messages.html" class="nav-item">
+        <i class="far fa-paper-plane"></i>
+        <span>Tin nhắn</span>
+      </a>
+      <a href="notifications.html" class="nav-item">
+        <i class="far fa-heart"></i>
+        <span>Thông báo</span>
+      </a>
+      <a href="create.html" class="nav-item">
+        <i class="far fa-plus-square"></i>
+        <span>Tạo</span>
+      </a>
+      <a href="profile.html" class="nav-item active nav-profile">
+        <img src="https://i.pravatar.cc/150?img=33" alt="Avatar">
+        <span>Trang cá nhân</span>
+      </a>
+    </div>
+
+    
+    <div class="more-menu">
+      <a href="#" class="nav-item">
+        <i class="fas fa-bars"></i>
+        <span>Xem thêm</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="profile-container">
+      <!-- Profile Header -->
+      <header class="profile-header">
+        <div class="profile-avatar-section">
+          <div class="profile-avatar-wrapper">
+            <img src="https://i.pravatar.cc/150?img=33" alt="Avatar" class="profile-avatar">
+            <div class="note-bubble">
+              <span>Note...</span>
+              <div class="note-icon">🎵</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="profile-info">
+          <div class="profile-username-row">
+            <h1 class="profile-username">_ddq04</h1>
+            <button class="settings-btn">
+              <i class="fas fa-cog"></i>
+            </button>
+          </div>
+          
+          <div class="profile-stats">
+            <span><strong>0</strong> bài viết</span>
+            <span><strong>13</strong> người theo dõi</span>
+            <span><strong>30</strong> đang theo dõi</span>
+          </div>
+          
+          <div class="profile-bio">
+            <h2 class="profile-name">Đào Duy Quyền</h2>
+            <p class="bio-text">Fucking mood, follow the plan</p>
+            <div class="bio-links">
+              <a href="#" class="bio-link">
+                <i class="fas fa-link"></i>
+                locket.cam/quyendzval
+              </a>
+              <a href="#" class="bio-link threads">
+                <i class="fab fa-threads"></i>
+                _.ddq04
+              </a>
+            </div>
+          </div>
+          
+          <div class="profile-actions">
+            <button class="profile-btn">Chỉnh sửa trang cá nhân</button>
+            <button class="profile-btn">Xem kho lưu trữ</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Highlights -->
+      <section class="highlights">
+        <div class="highlight new-highlight">
+          <div class="highlight-circle">
+            <i class="fas fa-plus"></i>
+          </div>
+          <span class="highlight-name">Mới</span>
+        </div>
+      </section>
+
+      <!-- Tabs -->
+      <nav class="profile-tabs">
+        <button class="profile-tab active">
+          <i class="fas fa-th"></i>
+          <span>BÀI VIẾT</span>
+        </button>
+        <button class="profile-tab">
+          <i class="far fa-bookmark"></i>
+          <span>ĐÃ LƯU</span>
+        </button>
+        <button class="profile-tab">
+          <i class="far fa-user-tag"></i>
+          <span>ĐƯỢC GẮN THẺ</span>
+        </button>
+      </nav>
+
+      <!-- Posts Grid -->
+      <section class="posts-grid">
+        <!-- Empty state -->
+        <div class="empty-posts">
+          <div class="camera-icon">
+            <i class="fas fa-camera"></i>
+          </div>
+          <h3>Chia sẻ ảnh</h3>
+          <p>Khi bạn chia sẻ ảnh, ảnh sẽ xuất hiện trên trang cá nhân của bạn.</p>
+          <a href="#" class="share-first">Chia sẻ ảnh đầu tiên của bạn</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Messages Button -->
+  <button class="messages-btn">
+    <i class="far fa-paper-plane"></i>
+    Tin nhắn
+    <div class="messages-avatars">
+      <img src="https://i.pravatar.cc/150?img=5" alt="">
+      <img src="https://i.pravatar.cc/150?img=8" alt="">
+      <img src="https://i.pravatar.cc/150?img=11" alt="">
+    </div>
+  </button>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

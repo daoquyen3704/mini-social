@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thông báo - MiniGram</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <!-- Left Sidebar -->
+  <nav class="sidebar">
+    <div class="logo"><span>MiniGram</span></div>
+    <div class="nav-menu">
+      <a href="index.html" class="nav-item"><i class="far fa-home"></i><span>Trang chủ</span></a>
+      <a href="search.html" class="nav-item"><i class="fas fa-search"></i><span>Tìm kiếm</span></a>
+      <a href="explore.html" class="nav-item"><i class="far fa-compass"></i><span>Khám phá</span></a>
+
+      <a href="messages.html" class="nav-item"><i class="far fa-paper-plane"></i><span>Tin nhắn</span></a>
+      <a href="notifications.html" class="nav-item active"><i class="fas fa-heart"></i><span>Thông báo</span></a>
+      <a href="create.html" class="nav-item"><i class="far fa-plus-square"></i><span>Tạo</span></a>
+      <a href="profile.html" class="nav-item nav-profile"><img src="https://i.pravatar.cc/150?img=33" alt=""><span>Trang cá nhân</span></a>
+    </div>
+    <div class="more-menu"><a href="#" class="nav-item"><i class="fas fa-bars"></i><span>Xem thêm</span></a></div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="page-container notifications-page">
+      <h1 class="page-title">Thông báo</h1>
+
+      <!-- Today -->
+      <section class="notif-section">
+        <h3 class="notif-section-title">Hôm nay</h3>
+        
+        <div class="notif-item unread">
+          <img src="https://i.pravatar.cc/150?img=12" alt="" class="notif-avatar">
+          <div class="notif-content">
+            <p><strong>nguyen.hung</strong> đã thích ảnh của bạn.</p>
+            <span class="notif-time">2 giờ trước</span>
+          </div>
+          <img src="https://picsum.photos/seed/n1/50/50" alt="" class="notif-thumb">
+        </div>
+        
+        <div class="notif-item unread">
+          <img src="https://i.pravatar.cc/150?img=45" alt="" class="notif-avatar">
+          <div class="notif-content">
+            <p><strong>phuong.thao</strong> đã bắt đầu theo dõi bạn.</p>
+            <span class="notif-time">3 giờ trước</span>
+          </div>
+          <button class="follow-back-btn" onclick="toggleFollowBack(this)">Theo dõi lại</button>
+        </div>
+        
+        <div class="notif-item unread">
+          <img src="https://i.pravatar.cc/150?img=5" alt="" class="notif-avatar">
+          <div class="notif-content">
+            <p><strong>duc.anh99</strong> đã bình luận: "Đẹp quá! 😍"</p>
+            <span class="notif-time">5 giờ trước</span>
+          </div>
+          <img src="https://picsum.photos/seed/n2/50/50" alt="" class="notif-thumb">
+        </div>
+      </section>
+
+      <!-- This Week -->
+      <section class="notif-section">
+        <h3 class="notif-section-title">Tuần này</h3>
+        
+        <div class="notif-item">
+          <img src="https://i.pravatar.cc/150?img=8" alt="" class="notif-avatar">
+          <div class="notif-content">
+            <p><strong>thuy.linh</strong> và <strong>3 người khác</strong> đã thích ảnh của bạn.</p>
+            <span class="notif-time">2 ngày trước</span>
+          </div>
+          <img src="https://picsum.photos/seed/n3/50/50" alt="" class="notif-thumb">
+        </div>
+        
+        <div class="notif-item">
+          <img src="https://i.pravatar.cc/150?img=35" alt="" class="notif-avatar">
+          <div class="notif-content">
+            <p><strong>minh.tuan</strong> đã nhắc đến bạn trong một bình luận.</p>
+            <span class="notif-time">3 ngày trước</span>
+          </div>
+          <img src="https://picsum.photos/seed/n4/50/50" alt="" class="notif-thumb">
+        </div>
+        
+        <div class="notif-item">
+          <img src="https://i.pravatar.cc/150?img=28" alt="" class="notif-avatar">
+          <div class="notif-content">
+            <p><strong>ngoc_trinh</strong> đã bắt đầu theo dõi bạn.</p>
+            <span class="notif-time">4 ngày trước</span>
+          </div>
+          <button class="follow-back-btn following" onclick="toggleFollowBack(this)">Đang theo dõi</button>
+        </div>
+      </section>
+
+      <!-- This Month -->
+      <section class="notif-section">
+        <h3 class="notif-section-title">Tháng này</h3>
+        
+        <div class="notif-item">
+          <img src="https://i.pravatar.cc/150?img=22" alt="" class="notif-avatar">
+          <div class="notif-content">
+            <p><strong>hoang.long</strong> đã thích bình luận của bạn.</p>
+            <span class="notif-time">1 tuần trước</span>
+          </div>
+        </div>
+        
+        <div class="notif-item">
+          <img src="https://i.pravatar.cc/150?img=15" alt="" class="notif-avatar">
+          <div class="notif-content">
+            <p><strong>mai_phuong</strong> và <strong>12 người khác</strong> đã thích video của bạn.</p>
+            <span class="notif-time">2 tuần trước</span>
+          </div>
+          <img src="https://picsum.photos/seed/n5/50/50" alt="" class="notif-thumb">
+        </div>
+        
+        <div class="notif-item">
+          <div class="notif-avatar suggest-icon"><i class="fas fa-user-plus"></i></div>
+          <div class="notif-content">
+            <p><strong>Gợi ý cho bạn:</strong> Những người mà bạn có thể biết.</p>
+            <span class="notif-time">2 tuần trước</span>
+          </div>
+          <button class="see-all-btn">Xem tất cả</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    function toggleFollowBack(btn) {
+      if (btn.classList.contains('following')) {
+        btn.classList.remove('following');
+        btn.textContent = 'Theo dõi lại';
+      } else {
+        btn.classList.add('following');
+        btn.textContent = 'Đang theo dõi';
+      }
+    }
+  </script>
+</body>
+</html>

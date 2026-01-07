@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tin nhắn - MiniGram</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <!-- Left Sidebar -->
+  <nav class="sidebar">
+    <div class="logo"><span>MiniGram</span></div>
+    <div class="nav-menu">
+      <a href="index.html" class="nav-item"><i class="far fa-home"></i><span>Trang chủ</span></a>
+      <a href="search.html" class="nav-item"><i class="fas fa-search"></i><span>Tìm kiếm</span></a>
+      <a href="explore.html" class="nav-item"><i class="far fa-compass"></i><span>Khám phá</span></a>
+
+      <a href="messages.html" class="nav-item active"><i class="fas fa-paper-plane"></i><span>Tin nhắn</span></a>
+      <a href="notifications.html" class="nav-item"><i class="far fa-heart"></i><span>Thông báo</span></a>
+      <a href="create.html" class="nav-item"><i class="far fa-plus-square"></i><span>Tạo</span></a>
+      <a href="profile.html" class="nav-item nav-profile"><img src="https://i.pravatar.cc/150?img=33" alt=""><span>Trang cá nhân</span></a>
+    </div>
+    <div class="more-menu"><a href="#" class="nav-item"><i class="fas fa-bars"></i><span>Xem thêm</span></a></div>
+  </nav>
+
+  <!-- Main Content - Messages -->
+  <main class="main-content messages-main">
+    <div class="messages-container">
+      <!-- Conversations List -->
+      <div class="conversations-list">
+        <div class="conversations-header">
+          <h2>_ddq04</h2>
+          <button class="new-message-btn"><i class="far fa-edit"></i></button>
+        </div>
+        
+        <div class="conversations-tabs">
+          <button class="conv-tab active">Chính</button>
+          <button class="conv-tab">Chung</button>
+          <button class="conv-tab">Yêu cầu</button>
+        </div>
+        
+        <div class="conversations">
+          <div class="conversation-item active" onclick="selectConversation(this, 'Nguyễn Văn Hùng')">
+            <img src="https://i.pravatar.cc/150?img=12" alt="" class="conv-avatar online">
+            <div class="conv-info">
+              <span class="conv-name">Nguyễn Văn Hùng</span>
+              <span class="conv-last">Đã gửi một ảnh • 2 giờ</span>
+            </div>
+          </div>
+          
+          <div class="conversation-item" onclick="selectConversation(this, 'Phương Thảo')">
+            <img src="https://i.pravatar.cc/150?img=45" alt="" class="conv-avatar">
+            <div class="conv-info">
+              <span class="conv-name">Phương Thảo</span>
+              <span class="conv-last">Ok bạn nhé! 👍 • 5 giờ</span>
+            </div>
+            <div class="unread-dot"></div>
+          </div>
+          
+          <div class="conversation-item" onclick="selectConversation(this, 'Đức Anh')">
+            <img src="https://i.pravatar.cc/150?img=5" alt="" class="conv-avatar online">
+            <div class="conv-info">
+              <span class="conv-name">Đức Anh</span>
+              <span class="conv-last">Haha vui ghê 😂 • 1 ngày</span>
+            </div>
+          </div>
+          
+          <div class="conversation-item" onclick="selectConversation(this, 'Thùy Linh')">
+            <img src="https://i.pravatar.cc/150?img=8" alt="" class="conv-avatar">
+            <div class="conv-info">
+              <span class="conv-name">Thùy Linh</span>
+              <span class="conv-last">Cảm ơn bạn nhiều nha! • 2 ngày</span>
+            </div>
+          </div>
+          
+          <div class="conversation-item" onclick="selectConversation(this, 'Minh Tuấn')">
+            <img src="https://i.pravatar.cc/150?img=35" alt="" class="conv-avatar">
+            <div class="conv-info">
+              <span class="conv-name">Minh Tuấn</span>
+              <span class="conv-last">Bạn đã gửi một sticker • 3 ngày</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Area -->
+      <div class="chat-area">
+        <div class="chat-header">
+          <img src="https://i.pravatar.cc/150?img=12" alt="" class="chat-avatar">
+          <div class="chat-header-info">
+            <span class="chat-name">Nguyễn Văn Hùng</span>
+            <span class="chat-status">Hoạt động 2 giờ trước</span>
+          </div>
+          <div class="chat-actions">
+            <button><i class="fas fa-phone"></i></button>
+            <button><i class="fas fa-video"></i></button>
+            <button><i class="fas fa-info-circle"></i></button>
+          </div>
+        </div>
+        
+        <div class="chat-messages">
+          <div class="message received">
+            <img src="https://i.pravatar.cc/150?img=12" alt="" class="msg-avatar">
+            <div class="msg-content">
+              <p>Chào bạn! Hôm nay thế nào?</p>
+              <span class="msg-time">14:30</span>
+            </div>
+          </div>
+          
+          <div class="message sent">
+            <div class="msg-content">
+              <p>Chào! Mình khỏe, còn bạn?</p>
+              <span class="msg-time">14:32</span>
+            </div>
+          </div>
+          
+          <div class="message received">
+            <img src="https://i.pravatar.cc/150?img=12" alt="" class="msg-avatar">
+            <div class="msg-content">
+              <p>Mình cũng tốt! Cuối tuần này có rảnh không?</p>
+              <span class="msg-time">14:35</span>
+            </div>
+          </div>
+          
+          <div class="message sent">
+            <div class="msg-content">
+              <p>Có chứ! Mình rảnh từ chiều thứ 7 nè 😊</p>
+              <span class="msg-time">14:38</span>
+            </div>
+          </div>
+          
+          <div class="message received">
+            <img src="https://i.pravatar.cc/150?img=12" alt="" class="msg-avatar">
+            <div class="msg-content">
+              <img src="https://picsum.photos/seed/chat1/300/200" alt="" class="msg-image">
+              <span class="msg-time">15:00</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="chat-input">
+          <button class="emoji-picker-btn"><i class="far fa-smile"></i></button>
+          <input type="text" placeholder="Nhắn tin..." id="messageInput">
+          <div class="chat-input-actions">
+            <button><i class="fas fa-microphone"></i></button>
+            <button><i class="far fa-image"></i></button>
+            <button><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    function selectConversation(el, name) {
+      document.querySelectorAll('.conversation-item').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      document.querySelector('.chat-name').textContent = name;
+    }
+  </script>
+</body>
+</html>

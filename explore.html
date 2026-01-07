@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khám phá - MiniGram</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <!-- Left Sidebar -->
+  <nav class="sidebar">
+    <div class="logo"><span>MiniGram</span></div>
+    <div class="nav-menu">
+      <a href="index.html" class="nav-item"><i class="far fa-home"></i><span>Trang chủ</span></a>
+      <a href="search.html" class="nav-item"><i class="fas fa-search"></i><span>Tìm kiếm</span></a>
+      <a href="explore.html" class="nav-item active"><i class="fas fa-compass"></i><span>Khám phá</span></a>
+
+      <a href="messages.html" class="nav-item"><i class="far fa-paper-plane"></i><span>Tin nhắn</span></a>
+      <a href="notifications.html" class="nav-item"><i class="far fa-heart"></i><span>Thông báo</span></a>
+      <a href="create.html" class="nav-item"><i class="far fa-plus-square"></i><span>Tạo</span></a>
+      <a href="profile.html" class="nav-item nav-profile"><img src="https://i.pravatar.cc/150?img=33" alt=""><span>Trang cá nhân</span></a>
+    </div>
+    <div class="more-menu"><a href="#" class="nav-item"><i class="fas fa-bars"></i><span>Xem thêm</span></a></div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="explore-container">
+      <!-- Search Bar -->
+      <div class="explore-search">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Tìm kiếm">
+      </div>
+
+      <!-- Explore Grid -->
+      <div class="explore-grid">
+        <!-- Row 1 -->
+        <div class="explore-item" onclick="openPost(this)">
+          <img src="https://picsum.photos/seed/exp1/400/400" alt="">
+          <div class="explore-overlay">
+            <span><i class="fas fa-heart"></i> 12.5K</span>
+            <span><i class="fas fa-comment"></i> 234</span>
+          </div>
+        </div>
+        <div class="explore-item" onclick="openPost(this)">
+          <img src="https://picsum.photos/seed/exp2/400/400" alt="">
+          <div class="explore-overlay">
+            <span><i class="fas fa-heart"></i> 5.2K</span>
+            <span><i class="fas fa-comment"></i> 89</span>
+          </div>
+        </div>
+        <div class="explore-item large" onclick="openPost(this)">
+          <img src="https://picsum.photos/seed/exp3/800/800" alt="">
+          <div class="explore-overlay">
+            <span><i class="fas fa-heart"></i> 28.3K</span>
+            <span><i class="fas fa-comment"></i> 567</span>
+          </div>
+          <div class="reel-icon"><i class="fas fa-play"></i></div>
+        </div>
+        
+        <!-- Row 2 -->
+        <div class="explore-item" onclick="openPost(this)">
+          <img src="https://picsum.photos/seed/exp4/400/400" alt="">
+          <div class="explore-overlay">
+            <span><i class="fas fa-heart"></i> 3.8K</span>
+            <span><i class="fas fa-comment"></i> 45</span>
+          </div>
+        </div>
+        <div class="explore-item" onclick="openPost(this)">
+          <img src="https://picsum.photos/seed/exp5/400/400" alt="">
+          <div class="explore-overlay">
+            <span><i class="fas fa-heart"></i> 7.1K</span>
+            <span><i class="fas fa-comment"></i> 123</span>
+          </div>
+        </div>
+        <div class="explore-item" onclick="openPost(this)">
+          <img src="https://picsum.photos/seed/exp6/400/400" alt="">
+          <div class="explore-overlay">
+            <span><i class="fas fa-heart"></i> 9.4K</span>
+            <span><i class="fas fa-comment"></i> 201</span>
+          </div>
+        </div>
+        
+        <!-- Row 3 -->
+        <div class="explore-item large" onclick="openPost(this)">
+          <img src="https://picsum.photos/seed/exp7/800/800" alt="">
+          <div class="explore-overlay">
+            <span><i class="fas fa-heart"></i> 45.2K</span>
+            <span><i class="fas fa-comment"></i> 892</span>
+          </div>
+        </div>
+        <div class="explore-item" onclick="openPost(this)">
+          <img src="https://picsum.photos/seed/exp8/400/400" alt="">
+          <div class="explore-overlay">
+            <span><i class="fas fa-heart"></i> 2.3K</span>
+            <span><i class="fas fa-comment"></i> 34</span>
+          </div>
+        </div>
+        <div class="explore-item" onclick="openPost(this)">
+          <img src="https://picsum.photos/seed/exp9/400/400" alt="">
+          <div class="explore-overlay">
+            <span><i class="fas fa-heart"></i> 6.7K</span>
+            <span><i class="fas fa-comment"></i> 98</span>
+          </div>
+          <div class="reel-icon"><i class="fas fa-play"></i></div>
+        </div>
+        
+        <!-- Row 4 -->
+        <div class="explore-item" onclick="openPost(this)">
+          <img src="https://picsum.photos/seed/exp10/400/400" alt="">
+          <div class="explore-overlay">
+            <span><i class="fas fa-heart"></i> 4.5K</span>
+            <span><i class="fas fa-comment"></i> 67</span>
+          </div>
+        </div>
+        <div class="explore-item" onclick="openPost(this)">
+          <img src="https://picsum.photos/seed/exp11/400/400" alt="">
+          <div class="explore-overlay">
+            <span><i class="fas fa-heart"></i> 8.9K</span>
+            <span><i class="fas fa-comment"></i> 145</span>
+          </div>
+        </div>
+        <div class="explore-item" onclick="openPost(this)">
+          <img src="https://picsum.photos/seed/exp12/400/400" alt="">
+          <div class="explore-overlay">
+            <span><i class="fas fa-heart"></i> 3.2K</span>
+            <span><i class="fas fa-comment"></i> 56</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    function openPost(el) {
+      alert('Xem chi tiết bài viết');
+    }
+  </script>
+</body>
+</html>
