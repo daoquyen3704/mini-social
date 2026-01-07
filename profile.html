@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>_ddq04 - MiniGram</title>
+  <title>_ddq04 - LyLyEcogroup</title>
   
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -11,54 +11,11 @@
   <!-- Main CSS -->
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="profile.css">
+  <link rel="stylesheet" href="search-modal.css">
+  <link rel="stylesheet" href="messages-modal.css">
 </head>
 <body>
-  <!-- Left Sidebar -->
-  <nav class="sidebar">
-    <div class="logo">
-      <span>MiniGram</span>
-    </div>
-    
-    <div class="nav-menu">
-      <a href="index.html" class="nav-item">
-        <i class="fas fa-home"></i>
-        <span>Trang chủ</span>
-      </a>
-      <a href="search.html" class="nav-item">
-        <i class="fas fa-search"></i>
-        <span>Tìm kiếm</span>
-      </a>
-      <a href="explore.html" class="nav-item">
-        <i class="far fa-compass"></i>
-        <span>Khám phá</span>
-      </a>
-
-      <a href="messages.html" class="nav-item">
-        <i class="far fa-paper-plane"></i>
-        <span>Tin nhắn</span>
-      </a>
-      <a href="notifications.html" class="nav-item">
-        <i class="far fa-heart"></i>
-        <span>Thông báo</span>
-      </a>
-      <a href="create.html" class="nav-item">
-        <i class="far fa-plus-square"></i>
-        <span>Tạo</span>
-      </a>
-      <a href="profile.html" class="nav-item active nav-profile">
-        <img src="https://i.pravatar.cc/150?img=33" alt="Avatar">
-        <span>Trang cá nhân</span>
-      </a>
-    </div>
-
-    
-    <div class="more-menu">
-      <a href="#" class="nav-item">
-        <i class="fas fa-bars"></i>
-        <span>Xem thêm</span>
-      </a>
-    </div>
-  </nav>
+  <!-- Sidebar injected by navbar.js -->
 
   <!-- Main Content -->
   <main class="main-content">
@@ -153,7 +110,7 @@
   </main>
 
   <!-- Messages Button -->
-  <button class="messages-btn">
+  <button class="messages-btn" onclick="openMessagesModal()">
     <i class="far fa-paper-plane"></i>
     Tin nhắn
     <div class="messages-avatars">
@@ -164,6 +121,9 @@
   </button>
 
   <!-- JavaScript -->
+  <script src="navbar.js"></script>
   <script src="script.js"></script>
+  <script src="search-modal.js"></script>
+  <script src="messages-modal.js"></script>
 </body>
 </html>

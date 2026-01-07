@@ -1,5 +1,5 @@
 /* ==========================================
-   MiniGram - Simple JavaScript
+   LyLyEcogroup - Simple JavaScript
    ========================================== */
 
 // Like functionality
@@ -99,4 +99,4 @@ function openCreatePost() {
   alert('Chức năng tạo bài viết sẽ được bổ sung sau!');
 }
 
-console.log('MiniGram loaded! 📸');
+console.log('LyLyEcogroup loaded! 🌸');

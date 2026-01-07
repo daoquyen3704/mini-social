@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reels - LyLyEcogroup</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="search-modal.css">
+  <link rel="stylesheet" href="messages-modal.css">
+</head>
+<body>
+  <!-- Sidebar injected by navbar.js -->
+
+  <!-- Main Content - Reels -->
+  <main class="reels-main">
+    <div class="reels-container">
+      <div class="reel-item" id="currentReel">
+        <div class="reel-video">
+          <img src="https://picsum.photos/seed/reel1/400/700" alt="">
+          <div class="reel-play-btn"><i class="fas fa-play"></i></div>
+        </div>
+        
+        <!-- Reel Sidebar Actions -->
+        <div class="reel-sidebar">
+          <div class="reel-action" onclick="toggleReelLike(this)">
+            <i class="far fa-heart"></i>
+            <span>12.5K</span>
+          </div>
+          <div class="reel-action">
+            <i class="far fa-comment"></i>
+            <span>234</span>
+          </div>
+          <div class="reel-action">
+            <i class="far fa-paper-plane"></i>
+            <span></span>
+          </div>
+          <div class="reel-action" onclick="toggleReelSave(this)">
+            <i class="far fa-bookmark"></i>
+            <span></span>
+          </div>
+          <div class="reel-action">
+            <i class="fas fa-ellipsis-h"></i>
+            <span></span>
+          </div>
+          <div class="reel-audio">
+            <img src="https://i.pravatar.cc/150?img=12" alt="">
+          </div>
+        </div>
+        
+        <!-- Reel Info -->
+        <div class="reel-info">
+          <div class="reel-author">
+            <img src="https://i.pravatar.cc/150?img=12" alt="" class="reel-avatar">
+            <span class="reel-username">nguyen.hung</span>
+            <button class="follow-btn-small">Theo dõi</button>
+          </div>
+          <p class="reel-caption">Hoa hồng đẹp cho ngày mới 🌹 #hoatuoi #LyLyEcogroup</p>
+          <div class="reel-music">
+            <i class="fas fa-music"></i>
+            <span>Nhạc gốc - nguyen.hung</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Reel Navigation -->
+    <div class="reel-nav">
+      <button class="reel-nav-btn" onclick="prevReel()"><i class="fas fa-chevron-up"></i></button>
+      <button class="reel-nav-btn" onclick="nextReel()"><i class="fas fa-chevron-down"></i></button>
+    </div>
+  </main>
+
+  <script src="navbar.js"></script>
+  <script src="script.js"></script>
+  <script src="search-modal.js"></script>
+  <script src="messages-modal.js"></script>
+  <script>
+    const reelsData = [
+      {
+        image: 'https://picsum.photos/seed/reel1/400/700',
+        avatar: 'https://i.pravatar.cc/150?img=12',
+        username: 'nguyen.hung',
+        caption: 'Hoa hồng đẹp cho ngày mới 🌹 #hoatuoi #LyLyEcogroup',
+        likes: '12.5K',
+        comments: '234',
+        music: 'Nhạc gốc - nguyen.hung'
+      },
+      {
+        image: 'https://picsum.photos/seed/reel2/400/700',
+        avatar: 'https://i.pravatar.cc/150?img=45',
+        username: 'phuong.thao',
+        caption: 'Bó hoa cưới siêu đẹp 💐 #wedding #hoaculoi',
+        likes: '8.3K',
+        comments: '156',
+        music: 'Nhạc gốc - phuong.thao'
+      },
+      {
+        image: 'https://picsum.photos/seed/reel3/400/700',
+        avatar: 'https://i.pravatar.cc/150?img=5',
+        username: 'flower.shop',
+        caption: 'Hoa tulip nhập khẩu mới về! 🌷 #tulip #hoanhapkhau',
+        likes: '25.1K',
+        comments: '489',
+        music: 'Nhạc thịnh hành'
+      },
+      {
+        image: 'https://picsum.photos/seed/reel4/400/700',
+        avatar: 'https://i.pravatar.cc/150?img=8',
+        username: 'lylyeco_official',
+        caption: 'Behind the scenes - Cách chúng tôi chăm sóc hoa 🌸',
+        likes: '45.7K',
+        comments: '892',
+        music: 'Nhạc gốc - lylyeco_official'
+      }
+    ];
+    
+    let currentReelIndex = 0;
+    
+    function updateReel() {
+      const reel = reelsData[currentReelIndex];
+      const reelItem = document.getElementById('currentReel');
+      
+      reelItem.querySelector('.reel-video img').src = reel.image;
+      reelItem.querySelector('.reel-avatar').src = reel.avatar;
+      reelItem.querySelector('.reel-username').textContent = reel.username;
+      reelItem.querySelector('.reel-caption').textContent = reel.caption;
+      reelItem.querySelector('.reel-music span').textContent = reel.music;
+      reelItem.querySelector('.reel-audio img').src = reel.avatar;
+      reelItem.querySelectorAll('.reel-action')[0].querySelector('span').textContent = reel.likes;
+      reelItem.querySelectorAll('.reel-action')[1].querySelector('span').textContent = reel.comments;
+    }
+    
+    function nextReel() {
+      currentReelIndex = (currentReelIndex + 1) % reelsData.length;
+      updateReel();
+    }
+    
+    function prevReel() {
+      currentReelIndex = (currentReelIndex - 1 + reelsData.length) % reelsData.length;
+      updateReel();
+    }
+    
+    function toggleReelLike(el) {
+      const icon = el.querySelector('i');
+      if (icon.classList.contains('far')) {
+        icon.classList.remove('far');
+        icon.classList.add('fas');
+        el.classList.add('liked');
+      } else {
+        icon.classList.remove('fas');
+        icon.classList.add('far');
+        el.classList.remove('liked');
+      }
+    }
+    
+    function toggleReelSave(el) {
+      const icon = el.querySelector('i');
+      if (icon.classList.contains('far')) {
+        icon.classList.remove('far');
+        icon.classList.add('fas');
+      } else {
+        icon.classList.remove('fas');
+        icon.classList.add('far');
+      }
+    }
+    
+    // Keyboard navigation
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowDown') {
+        nextReel();
+      } else if (e.key === 'ArrowUp') {
+        prevReel();
+      }
+    });
+    
+    // Mouse wheel navigation
+    document.querySelector('.reels-container').addEventListener('wheel', function(e) {
+      e.preventDefault();
+      if (e.deltaY > 0) {
+        nextReel();
+      } else {
+        prevReel();
+      }
+    });
+  </script>
+</body>
+</html>

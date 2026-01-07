@@ -1,0 +1,399 @@
+/* ==========================================
+   Messages Modal Styles - Instagram Style
+   ========================================== */
+
+.messages-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.messages-modal-overlay.active {
+  display: flex;
+}
+
+.messages-modal {
+  width: 920px;
+  max-width: calc(100vw - 40px);
+  height: 750px;
+  max-height: calc(100vh - 40px);
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  animation: modalAppear 0.2s ease;
+}
+
+@keyframes modalAppear {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.messages-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.messages-modal-header h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.messages-modal-close {
+  font-size: 20px;
+  color: var(--text-secondary);
+  padding: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.messages-modal-close:hover {
+  color: var(--text-primary);
+}
+
+.messages-modal-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Conversations List */
+.modal-conversations-list {
+  width: 350px;
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-conversations-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-conversations-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.modal-new-message-btn {
+  width: 100%;
+  padding: 8px 16px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modal-new-message-btn:hover {
+  background: var(--primary-dark);
+}
+
+.modal-conversations {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.modal-conversation-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  gap: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.modal-conversation-item:hover {
+  background: var(--bg-hover);
+}
+
+.modal-conversation-item.active {
+  background: var(--bg-tertiary);
+}
+
+.modal-conv-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.modal-conv-avatar.online::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 14px;
+  height: 14px;
+  background: #44b700;
+  border: 2px solid var(--bg-secondary);
+  border-radius: 50%;
+}
+
+.modal-conv-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.modal-conv-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.modal-conv-last {
+  font-size: 14px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modal-conv-item.unread .modal-conv-last {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.modal-unread-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Chat Area */
+.modal-chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+}
+
+.modal-chat-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-secondary);
+}
+
+.modal-chat-empty i {
+  font-size: 80px;
+  margin-bottom: 16px;
+  color: var(--border-color);
+}
+
+.modal-chat-empty h3 {
+  font-size: 22px;
+  font-weight: 300;
+  margin-bottom: 8px;
+}
+
+.modal-chat-empty p {
+  font-size: 14px;
+}
+
+.modal-chat-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.modal-chat-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin-right: 12px;
+}
+
+.modal-chat-header-info {
+  flex: 1;
+}
+
+.modal-chat-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.modal-chat-status {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.modal-chat-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.modal-chat-actions button {
+  font-size: 20px;
+  color: var(--text-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.modal-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-message {
+  display: flex;
+  gap: 8px;
+  max-width: 70%;
+}
+
+.modal-message.sent {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.modal-msg-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.modal-message.sent .modal-msg-avatar {
+  display: none;
+}
+
+.modal-msg-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.modal-msg-content p {
+  padding: 12px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.modal-message.received .modal-msg-content p {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border-bottom-left-radius: 4px;
+}
+
+.modal-message.sent .modal-msg-content p {
+  background: var(--primary);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.modal-msg-time {
+  font-size: 11px;
+  color: var(--text-secondary);
+  padding: 0 8px;
+  align-self: flex-end;
+}
+
+.modal-chat-input {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  gap: 12px;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.modal-emoji-btn {
+  font-size: 24px;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.modal-chat-input input {
+  flex: 1;
+  border: 1px solid var(--border-color);
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+}
+
+.modal-chat-input input:focus {
+  outline: none;
+  border-color: var(--text-secondary);
+}
+
+.modal-chat-input-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.modal-chat-input-actions button {
+  font-size: 20px;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.modal-chat-input-actions button:hover {
+  color: var(--text-primary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .messages-modal {
+    width: 100%;
+    height: 100%;
+    max-width: 100vw;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+  
+  .modal-conversations-list {
+    width: 100%;
+  }
+  
+  .modal-chat-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+  }
+  
+  .modal-chat-area.active {
+    display: flex;
+  }
+}
